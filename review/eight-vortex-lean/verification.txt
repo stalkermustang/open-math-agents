@@ -1,0 +1,44 @@
+Local verification, 7 December 2026
+Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+lake build completed successfully.
+lake env lean Audit.lean completed successfully.
+lake env leanchecker -v EightVortex replayed all 19 project modules.
+The standalone file compiled separately with the same pinned Mathlib and produced the same axiom lists.
+The standalone local review statement compiled separately.
+SHA-256 of the standalone proof file: 80e253f68a63f62f96a49a120aa13349290a5409896ded864e8bac5793e6d30c
+
+'OMA.Physics.relative_equilibria_eight_identical_point_vortices.at_least_nineteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EightVortex.Newton.physical_box_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVortex.Seeds.boxes_distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVortex.Orbits.occupied_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVortex.Orbits.eighth_asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVortex.Chart.physicalEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVortex.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVortex.two_distinct_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVortex.Boundary.partition_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVortex.Boundary.chart_budget_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVortex.Orbits.complete_of_labelled_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVortex.complete_if_global_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVortex.exact_if_global_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying EightVortex
+replaying EightVortex.Counting
+replaying EightVortex.Geometry
+replaying EightVortex.OrbitData
+replaying EightVortex.PhysicalCount
+replaying EightVortex.Symmetry
+replaying EightVortex.Classification
+replaying EightVortex.NewtonData
+replaying EightVortex.Reciprocal
+replaying EightVortex.Seeds
+replaying EightVortex.Boxes
+replaying EightVortex.Normalization
+replaying EightVortex.Coordinates
+replaying EightVortex.NewtonBounds
+replaying EightVortex.Gauge
+replaying EightVortex.Polygons
+replaying EightVortex.LocalRoots
+replaying EightVortex.Boundary
+replaying EightVortex.ComplexChart

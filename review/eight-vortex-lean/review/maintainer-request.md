@@ -1,0 +1,5 @@
+# Draft for maintainer review
+
+The eight-vortex problem currently accepts certified bounds for the number of shapes. Could the maintainers enable a Lean-proof route for this problem and review the attached formal statement? It defines the equal-circulation planar force on eight distinct points and divides out translation, rotation, reflection, nonzero scale and relabeling. The proposed target is a bijection between this space of shapes and nineteen indices. [Problem](https://lefttosolve.com/physics/p/relative-equilibria-eight-identical-point-vortices)
+
+The accompanying proof establishes that each of nineteen explicit boxes contains an exact equilibrium, that they give distinct shapes, and that these shapes occupy at least 595,440 labeled classes. The upper bound that rules out any additional shape remains open in Lean. We are requesting review of the statement and verification route. The computational contribution is recorded separately. [Existing pull request](https://github.com/lefttosolve2/open-math-agents/pull/222750)
