@@ -1,0 +1,97 @@
+name: Eight-vortex Lean certificate check
+run-name: Check 488 real axial witnesses and their 9,838,080 labelings
+
+on:
+  push:
+    branches: [review/eight-vortex-lean]
+    paths:
+      - '.github/workflows/eight-vortex-lean-review.yml'
+      - 'review/eight-vortex-lean/**'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: review/eight-vortex-lean
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: review/eight-vortex-lean
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/eight-vortex-lean-4.33.1
+            review/eight-vortex-lean/.lake
+          key: eight-vortex-lean-prepared-v1-${{ github.sha }}
+      - name: Install pinned Lean and check the common proof
+        run: bash ci/prepare.sh
+
+  witnesses:
+    name: Witness shard ${{ matrix.shard }}
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    strategy:
+      fail-fast: true
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: review/eight-vortex-lean
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/eight-vortex-lean-4.33.1
+            review/eight-vortex-lean/.lake
+          key: eight-vortex-lean-prepared-v1-${{ github.sha }}
+          fail-on-cache-miss: true
+      - name: Check exact integer certificates in Lean
+        run: bash ci/check-shard.sh "${{ matrix.shard }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: axial-objects-${{ matrix.shard }}
+          path: review/eight-vortex-lean/proof-objects/*.olean
+          if-no-files-found: error
+          retention-days: 2
+
+  combined:
+    name: Verify the labeled count and audit its axioms
+    needs: witnesses
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: review/eight-vortex-lean
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/eight-vortex-lean-4.33.1
+            review/eight-vortex-lean/.lake
+          key: eight-vortex-lean-prepared-v1-${{ github.sha }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: axial-objects-*
+          path: review/eight-vortex-lean/proof-objects
+          merge-multiple: true
+      - name: Prove the axial exclusion count and check the axiom list
+        run: bash ci/finish.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: axial-proof-audit
+          path: review/eight-vortex-lean/proof-audit.txt
+          if-no-files-found: error
+          retention-days: 14

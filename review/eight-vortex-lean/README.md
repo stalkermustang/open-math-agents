@@ -45,3 +45,7 @@ Lean proves `EightVortex.complete_if_global_bounds`. If both propositions hold, 
 ## Statement review
 
 `review/StatementForReview.lean` is a standalone, compiling proposal for the formal target. `review/maintainer-request.md` records the proposed review request. The current problem is on the certified-computation track. The site requires a reviewed Lean statement, a proof of precisely that statement and maintainer sign-off to record formal settlement. [Problem](https://lefttosolve.com/physics/p/relative-equilibria-eight-identical-point-vortices) · [Verification rules](https://lefttosolve.com/physics/verify)
+
+## Hosted axial check
+
+The fork's GitHub Actions workflow checks 488 ordered real candidates for the complexified equations, then combines their labelings. Its target is an injection of 9,838,080 labels into nonphysical roots with real coordinates. The eight shards check separate witnesses with Lean's kernel. The final job proves the combined theorem and inspects its axioms. A successful run supplies the real-coordinate part of the exclusion count. The 56,911,680 other nonphysical roots and the global degree bound require further proofs. [Hosted check](https://github.com/stalkermustang/open-math-agents/actions/workflows/eight-vortex-lean-review.yml)
